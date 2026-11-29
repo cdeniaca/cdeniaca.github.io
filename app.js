@@ -185,15 +185,24 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduceMotion) return;
 
+  const head = media.querySelector(".hero-v3-head");
   let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  let hy = 0, hx = 0, hty = 0, htx = 0;
 
   const render = () => {
     mx += (tx - mx) * 0.06;
     my += (ty - my) * 0.06;
+    hy += (hty - hy) * 0.09;
+    hx += (htx - hx) * 0.09;
+    if (head) {
+      head.style.setProperty("--hry", hy.toFixed(2) + "deg");
+      head.style.setProperty("--hrx", hx.toFixed(2) + "deg");
+      head.style.setProperty("--htx", (hy * 0.5).toFixed(2) + "px");
+    }
     media.style.setProperty("--mx", mx.toFixed(2) + "px");
     media.style.setProperty("--my", my.toFixed(2) + "px");
     name.style.setProperty("--nx", (-mx * 0.22).toFixed(2) + "px");
-    if (Math.abs(tx - mx) > .05 || Math.abs(ty - my) > .05) raf = requestAnimationFrame(render);
+    if (Math.abs(tx - mx) > .05 || Math.abs(ty - my) > .05 || Math.abs(hty - hy) > .02 || Math.abs(htx - hx) > .02) raf = requestAnimationFrame(render);
     else raf = 0;
   };
 
@@ -202,11 +211,17 @@
       const r = hero.getBoundingClientRect();
       tx = (((event.clientX - r.left) / r.width) - .5) * 12;
       ty = (((event.clientY - r.top) / r.height) - .5) * 8;
+      // La cabeza se orienta hacia el cursor, tomando como referencia el centro del retrato.
+      const m = media.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (event.clientX - (m.left + m.width / 2)) / (r.width * 0.45)));
+      const ny = Math.max(-1, Math.min(1, (event.clientY - (m.top + m.height * 0.2)) / (r.height * 0.5)));
+      hty = nx * 9;
+      htx = -ny * 5;
       if (!raf) raf = requestAnimationFrame(render);
     }, { passive: true });
 
     hero.addEventListener("pointerleave", () => {
-      tx = 0; ty = 0;
+      tx = 0; ty = 0; hty = 0; htx = 0;
       if (!raf) raf = requestAnimationFrame(render);
     });
   }
