@@ -303,3 +303,22 @@
 
   window.addEventListener("pagehide", () => speechSynthesis.cancel());
 })();
+
+
+(() => {
+  const card = document.querySelector(".id-card");
+  if (!card) return;
+  const set = (on) => {
+    card.classList.toggle("is-flipped", on);
+    card.setAttribute("aria-pressed", on ? "true" : "false");
+  };
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine) {
+    card.addEventListener("pointerenter", () => set(true));
+    card.addEventListener("pointerleave", () => set(false));
+  }
+  card.addEventListener("click", (event) => {
+    if (fine && event.detail > 0) return; // con ratón ya gira al pasar por encima
+    set(!card.classList.contains("is-flipped"));
+  });
+})();

@@ -25,10 +25,10 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/cristina-hero-v3.webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261125-3">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-700.woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css?v=20261129-1">
+  <link rel="stylesheet" href="/styles.css?v=20261129-2">
   <link rel="stylesheet" href="/hero-v3.css?v=20261129-1">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">
@@ -178,11 +178,29 @@
           data-en="I have shaped my career around Data & Business Intelligence, combining hands-on experience with continuous learning. I am motivated by understanding how a process works, finding where the problems are and building a solution that simplifies the work or improves business visibility.">
           He orientado mi trayectoria hacia Data & Business Intelligence combinando una base muy práctica con aprendizaje continuo. Me motiva entender cómo funciona un proceso, detectar dónde están los problemas y construir una solución que simplifique el trabajo o mejore la lectura del negocio.
         </p>
-        <p class="reveal"
-          data-es="En las recomendaciones que he recibido de compañeros se repiten tres ideas que también intento llevar a mi forma de trabajar: proactividad, capacidad de aprendizaje y trabajo en equipo. Para mí, saber preguntar y comunicar bien es tan importante como construir el modelo o la medida correcta."
-          data-en="The recommendations I have received from colleagues repeatedly highlight three qualities I also try to bring to my work: proactivity, ability to learn and teamwork. For me, asking the right questions and communicating clearly are as important as building the right model or measure.">
-          En las recomendaciones que he recibido de compañeros se repiten tres ideas que también intento llevar a mi forma de trabajar: proactividad, capacidad de aprendizaje y trabajo en equipo. Para mí, saber preguntar y comunicar bien es tan importante como construir el modelo o la medida correcta.
-        </p>
+        <div class="id-card-wrap reveal">
+          <button class="id-card" type="button" aria-pressed="false">
+            <span class="id-inner">
+              <span class="id-face id-front">
+                <span class="id-label" data-es="PERFIL TÉCNICO" data-en="TECHNICAL PROFILE">PERFIL TÉCNICO</span>
+                <span class="id-name">Cristina Denia <em>Carretero</em></span>
+                <span class="id-role">Data &amp; Business Intelligence</span>
+                <span class="id-company">NTT DATA Europe &amp; Latam</span>
+                <span class="id-tags"><span>Power BI</span><span>Microsoft Fabric</span><span>DAX</span><span>SQL</span><span>Python</span></span>
+                <span class="id-hint" data-es="PASA EL RATÓN · TOCA PARA GIRAR" data-en="HOVER · TAP TO FLIP">PASA EL RATÓN · TOCA PARA GIRAR</span>
+              </span>
+              <span class="id-face id-back">
+                <span class="id-label" data-es="EN CORTO" data-en="IN SHORT">EN CORTO</span>
+                <span class="id-list">
+                  <span class="id-item"><b>01</b><span data-es="Soluciones BI de principio a fin: modelado, DAX, Power Query y publicación." data-en="End-to-end BI solutions: modelling, DAX, Power Query and publishing.">Soluciones BI de principio a fin: modelado, DAX, Power Query y publicación.</span></span>
+                  <span class="id-item"><b>02</b><span data-es="En NTT DATA desde 2023, de prácticas a desarrollo directo de BI." data-en="At NTT DATA since 2023, from internship to hands-on BI development.">En NTT DATA desde 2023, de prácticas a desarrollo directo de BI.</span></span>
+                  <span class="id-item"><b>03</b><span data-es="Data Analytics Bootcamp (Ironhack) completado." data-en="Data Analytics Bootcamp (Ironhack) completed.">Data Analytics Bootcamp (Ironhack) completado.</span></span>
+                  <span class="id-item"><b>04</b><span data-es="Grado en ADE y Microsoft PL-300 en curso." data-en="Business Administration degree and Microsoft PL-300 in progress.">Grado en ADE y Microsoft PL-300 en curso.</span></span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
         <div class="about-links reveal">
           <a href="https://github.com/cdeniaca" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/cristinadeniacarretero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -316,7 +334,7 @@
           </div>
         </div>
         <a class="case-visual datapulse-visual" href="https://datapulse-spain.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir DataPulse Spain">
-          <img src="https://raw.githubusercontent.com/cdeniaca/datapulse-spain/main/docs/dashboard-preview.svg" alt="Vista previa del dashboard DataPulse Spain" loading="lazy" decoding="async">
+          <img src="/images/dashboard-preview.svg" alt="Vista previa del dashboard DataPulse Spain" loading="lazy" decoding="async">
           <div class="visual-label" data-es="VISTA PREVIA · ABRIR DASHBOARD ↗" data-en="PREVIEW · OPEN LIVE DASHBOARD ↗">VISTA PREVIA · ABRIR DASHBOARD ↗</div>
         </a>
       </article>
@@ -624,6 +642,6 @@
     <a href="#top"><span data-es="Volver arriba" data-en="Back to top">Volver arriba</span> ↑</a>
   </footer>
 
-  <script src="/app.js?v=20261129-1"></script>
+  <script src="/app.js?v=20261129-2"></script>
 </body>
 </html>
