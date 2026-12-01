@@ -364,3 +364,46 @@
   });
   paint(0);
 })();
+
+/* Herramientas con pruebas */
+(function () {
+  var dataEl = document.getElementById('toolsData');
+  var groups = document.getElementById('toolGroups');
+  var proof = document.getElementById('toolProof');
+  if (!dataEl || !groups || !proof) return;
+  var FAM = JSON.parse(dataEl.textContent);
+  var LBL = { ok: ['Verificable hoy', 'Verifiable today'], part: ['Parcial', 'Partial'], wait: ['Próximamente', 'Coming soon'] };
+  var all = [], current = null;
+  function lang() { return document.documentElement.lang === 'en' ? 1 : 0; }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; }
+  FAM.forEach(function (f) {
+    var g = el('div'); var h = el('h3'); h.setAttribute('data-es', f.fes); h.setAttribute('data-en', f.fen); h.textContent = lang() ? f.fen : f.fes; g.appendChild(h);
+    var row = el('div', 'tool-row');
+    f.t.forEach(function (t) {
+      var b = el('button', 'tool-btn'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('i', 'dot d-' + t.s)); b.appendChild(document.createTextNode(t.k));
+      b.addEventListener('click', function () { show(t, b); });
+      row.appendChild(b); all.push({ t: t, b: b });
+    });
+    g.appendChild(row); groups.appendChild(g);
+  });
+  function show(t, b) {
+    current = [t, b];
+    all.forEach(function (x) { x.b.setAttribute('aria-pressed', x.b === b ? 'true' : 'false'); });
+    var L = lang(); proof.textContent = '';
+    proof.appendChild(el('div', 'k', LBL[t.s][L]));
+    proof.appendChild(el('h4', '', t.k));
+    proof.appendChild(el('p', '', L ? t.den : t.des));
+    var ul = el('ul');
+    t.p.forEach(function (p) {
+      var li = el('li'); var tag = (p.tag || '').split('|'); tag = tag[L] || tag[0];
+      if (p.u) { var a = el('a', '', L ? p.en : p.es); a.href = p.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.appendChild(a); }
+      else { li.className = 'is-soon'; li.appendChild(el('div', '', L ? p.en : p.es)); }
+      li.appendChild(el('span', '', tag)); ul.appendChild(li);
+    });
+    proof.appendChild(ul);
+  }
+  show(all[4].t, all[4].b);
+  new MutationObserver(function () { if (current) show(current[0], current[1]); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+

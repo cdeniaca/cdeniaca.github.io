@@ -28,7 +28,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-700.woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css?v=20261129-1">
-  <link rel="stylesheet" href="/styles.css?v=20261201-3">
+  <link rel="stylesheet" href="/styles.css?v=20261201-4">
   <link rel="stylesheet" href="/hero-v3.css?v=20261201-1">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">
@@ -62,7 +62,7 @@
       <a href="#experience" data-es="Experiencia" data-en="Experience">Experiencia</a>
       <a href="#work" data-es="Trabajo" data-en="Work">Trabajo</a>
       <a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a>
-      <a href="#capabilities" data-es="Skills" data-en="Skills">Skills</a>
+      <a href="#tools" data-es="Herramientas" data-en="Tools">Herramientas</a>
       <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
     </nav>
 
@@ -82,7 +82,7 @@
     <a href="#experience" data-es="Experiencia" data-en="Experience">Experiencia</a>
     <a href="#work" data-es="Trabajo" data-en="Work">Trabajo</a>
     <a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a>
-    <a href="#capabilities" data-es="Skills" data-en="Skills">Skills</a>
+    <a href="#tools" data-es="Herramientas" data-en="Tools">Herramientas</a>
     <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
   </nav>
 
@@ -472,48 +472,31 @@
       </div>
     </section>
 
-    <section class="capabilities section-shell" id="capabilities">
+    <section class="tools-sec section-shell" id="tools">
       <div class="section-heading">
-        <p class="section-index" data-es="05 — CAPACIDADES" data-en="05 — CAPABILITIES">05 — CAPACIDADES</p>
+        <p class="section-index" data-es="05 — HERRAMIENTAS" data-en="05 — TOOLS">05 — HERRAMIENTAS</p>
         <div>
           <h2 class="reveal">
-            <span data-es="Lo que hago" data-en="What I do">Lo que hago</span>
-            <em data-es="de extremo a extremo." data-en="end to end.">de extremo a extremo.</em>
+            <span data-es="Lo que uso," data-en="What I use,">Lo que uso,</span>
+            <em data-es="con pruebas." data-en="with proof.">con pruebas.</em>
           </h2>
           <p class="section-intro reveal"
-            data-es="Mi perfil combina análisis de procesos, Business Intelligence y automatización. Puedo moverme desde la fuente y el modelo de datos hasta el dashboard y la conversación con negocio."
-            data-en="My profile combines process analysis, Business Intelligence and automation. I can work from the source and data model through to the dashboard and the business conversation.">
-            Mi perfil combina análisis de procesos, Business Intelligence y automatización. Puedo moverme desde la fuente y el modelo de datos hasta el dashboard y la conversación con negocio.
+            data-es="Elige una herramienta y verás dónde se puede comprobar. Lo que aún no tiene prueba pública lo digo tal cual."
+            data-en="Pick a tool and see where it can be checked. What does not have public proof yet is labelled as such.">
+            Elige una herramienta y verás dónde se puede comprobar. Lo que aún no tiene prueba pública lo digo tal cual.
           </p>
         </div>
       </div>
-
-      <div class="capability-grid">
-        <article class="capability-card reveal">
-          <span class="capability-number">01</span>
-          <h3>Business Intelligence</h3>
-          <p data-es="De la fuente al dashboard: modelado, KPIs, lógica analítica y diseño orientado a decisión." data-en="From source to dashboard: modeling, KPIs, analytical logic and decision-oriented design.">De la fuente al dashboard: modelado, KPIs, lógica analítica y diseño orientado a decisión.</p>
-          <div class="capability-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Microsoft Fabric</span><span>Data Modeling</span></div>
-        </article>
-        <article class="capability-card reveal">
-          <span class="capability-number">02</span>
-          <h3>Data & Automation</h3>
-          <p data-es="Procesamiento, integración y automatización de tareas repetitivas con código y SQL." data-en="Processing, integration and automation of repetitive tasks with code and SQL.">Procesamiento, integración y automatización de tareas repetitivas con código y SQL.</p>
-          <div class="capability-tags"><span>Python</span><span>SQL</span><span>Dataflow Gen2</span><span>Automation</span><span>Applied AI</span></div>
-        </article>
-        <article class="capability-card reveal">
-          <span class="capability-number">03</span>
-          <h3>Analytics & Quality</h3>
-          <p data-es="Exploración, validación y lectura crítica de datos antes de convertirlos en una conclusión." data-en="Exploration, validation and critical reading of data before turning it into a conclusion.">Exploración, validación y lectura crítica de datos antes de convertirlos en una conclusión.</p>
-          <div class="capability-tags"><span>Pandas</span><span>EDA</span><span>Data Quality</span><span>KPIs</span></div>
-        </article>
-        <article class="capability-card reveal">
-          <span class="capability-number">04</span>
-          <h3>Business & Stakeholders</h3>
-          <p data-es="Trabajo a partir del requerimiento: entender qué necesita cada usuario, definir KPIs y explicar la solución para que el dato pueda convertirse en una decisión." data-en="I start from the requirement: understanding what each user needs, defining KPIs and explaining the solution so data can become a decision.">Trabajo a partir del requerimiento: entender qué necesita cada usuario, definir KPIs y explicar la solución para que el dato pueda convertirse en una decisión.</p>
-          <div class="capability-tags"><span>Requirements</span><span>KPIs</span><span>Team coordination</span><span>Stakeholders</span></div>
-        </article>
+      <div class="tool-wrap reveal">
+        <div class="tool-groups" id="toolGroups"></div>
+        <aside class="tool-proof" id="toolProof" aria-live="polite"></aside>
       </div>
+      <p class="tool-legend">
+        <span><i class="dot d-ok"></i><span data-es="Verificable hoy" data-en="Verifiable today">Verificable hoy</span></span>
+        <span><i class="dot d-part"></i><span data-es="Parcial" data-en="Partial">Parcial</span></span>
+        <span><i class="dot d-wait"></i><span data-es="Próximamente" data-en="Coming soon">Próximamente</span></span>
+      </p>
+      <script type="application/json" id="toolsData">[{"fes": "Business Intelligence", "fen": "Business Intelligence", "t": [{"k": "Power BI", "s": "part", "des": "Mi herramienta principal en el trabajo. Lo público hoy es un informe en PDF; el caso de estudio completo llegará.", "den": "My main tool at work. What is public today is a PDF report; the full case study is coming.", "p": [{"es": "Fluctuaciones de precios · informe", "en": "Price fluctuations · report", "u": "/Fluctuaciones_precios.pdf", "tag": "PDF"}, {"es": "Caso de estudio con datos públicos", "en": "Case study with public data", "u": null, "tag": "Próximamente|Coming soon"}]}, {"k": "DAX", "s": "wait", "des": "Lo uso a diario en proyectos de cliente, que no puedo publicar. Mostraré medidas comentadas en el caso de estudio.", "den": "I use it daily on client projects I cannot publish. I will show commented measures in the case study.", "p": [{"es": "Medidas DAX comentadas", "en": "Commented DAX measures", "u": null, "tag": "Próximamente|Coming soon"}]}, {"k": "Power Query", "s": "wait", "des": "Limpieza y transformación de fuentes. Se verá paso a paso en el caso de estudio.", "den": "Cleaning and transforming sources. It will be shown step by step in the case study.", "p": [{"es": "Pasos de transformación", "en": "Transformation steps", "u": null, "tag": "Próximamente|Coming soon"}]}, {"k": "Microsoft Fabric", "s": "wait", "des": "Es la plataforma de mi trabajo actual. Aún no tiene una prueba pública propia.", "den": "It is the platform I use at work. It does not have a public proof of its own yet.", "p": [{"es": "Lakehouse y pipeline con datos públicos", "en": "Lakehouse and pipeline with public data", "u": null, "tag": "En el plan|On the roadmap"}]}]}, {"fes": "Datos y automatización", "fen": "Data & automation", "t": [{"k": "SQL", "s": "ok", "des": "Consultas analíticas con funciones de ventana dentro de un proyecto, además de las prácticas.", "den": "Analytical queries with window functions inside a project, plus the practice labs.", "p": [{"es": "DataPulse Spain · sql/analysis.sql", "en": "DataPulse Spain · sql/analysis.sql", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/sql/analysis.sql", "tag": "GitHub"}, {"es": "Laboratorios de SQL", "en": "SQL labs", "u": "https://github.com/cdeniaca?tab=repositories&q=lab-sql", "tag": "GitHub"}]}, {"k": "Python", "s": "ok", "des": "Pipeline organizado en módulos: extracción, transformación, calidad y carga.", "den": "A pipeline organised in modules: extraction, transformation, quality and loading.", "p": [{"es": "DataPulse Spain · src/datapulse", "en": "DataPulse Spain · src/datapulse", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/src/datapulse", "tag": "GitHub"}, {"es": "Laboratorios de Python", "en": "Python labs", "u": "https://github.com/cdeniaca?tab=repositories&q=lab-python", "tag": "GitHub"}]}, {"k": "Pandas y EDA", "s": "ok", "des": "Análisis con varias fuentes públicas, limpieza y visualización.", "den": "Analysis across several public sources, with cleaning and visualization.", "p": [{"es": "Teletrabajo, salarios y gasto en España", "en": "Remote work, salaries and spending in Spain", "u": "https://github.com/cdeniaca/Group-7", "tag": "GitHub"}]}]}, {"fes": "Calidad y entrega", "fen": "Quality & delivery", "t": [{"k": "Data quality", "s": "ok", "des": "Una capa de controles explícita y documentada dentro del pipeline.", "den": "An explicit, documented layer of checks inside the pipeline.", "p": [{"es": "quality/checks.py", "en": "quality/checks.py", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/src/datapulse/quality/checks.py", "tag": "GitHub"}, {"es": "docs/quality.md", "en": "docs/quality.md", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/docs/quality.md", "tag": "GitHub"}]}, {"k": "Tests y CI", "s": "ok", "des": "Tests con pytest y CI en GitHub Actions. La cobertura todavía es corta y la voy a ampliar.", "den": "pytest tests and CI on GitHub Actions. Coverage is still short and I plan to extend it.", "p": [{"es": "tests/", "en": "tests/", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/tests", "tag": "GitHub"}, {"es": "Workflow de CI", "en": "CI workflow", "u": "https://github.com/cdeniaca/datapulse-spain/blob/main/.github/workflows/tests.yml", "tag": "GitHub"}]}, {"k": "JavaScript", "s": "ok", "des": "Una aplicación completa sin backend, con datos en el navegador y lectura de tickets por OCR.", "den": "A complete app without a backend, with data in the browser and OCR ticket reading.", "p": [{"es": "FoodLoop · demo", "en": "FoodLoop · demo", "u": "/foodloop/", "tag": "Demo"}, {"es": "FoodLoop · código", "en": "FoodLoop · code", "u": "https://github.com/cdeniaca/foodloop", "tag": "GitHub"}]}]}]</script>
     </section>
 
     <section class="learning section-shell">
@@ -652,6 +635,6 @@
     <a href="#top"><span data-es="Volver arriba" data-en="Back to top">Volver arriba</span> ↑</a>
   </footer>
 
-  <script src="/app.js?v=20261201-3"></script>
+  <script src="/app.js?v=20261201-4"></script>
 </body>
 </html>
