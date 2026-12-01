@@ -120,3 +120,12 @@
 @media(prefers-reduced-motion:reduce){
   .hero-v3-name,.hero-v3-media,.hero-v3-line>span,.hero-v3-kicker,.hero-v3-roles,.hero-v3-lead,.hero-v3-actions,.hero-v3-side,.hero-v3-footer,.hero-v3-figure,.hero-v3-shadow,.hero-v3-sound{animation:none!important}
 }
+
+/* Etiquetas de herramientas alrededor de la foto */
+.hero-chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:500 12px/1 "DM Mono",monospace;color:var(--ink);box-shadow:0 14px 30px -18px rgba(34,24,46,.5);animation:chipFloat 6s ease-in-out infinite;transition:border-color .2s}
+.hero-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--purple)}
+.hero-chip:hover{border-color:var(--purple)}
+.hc1{left:-4%;top:24%}.hc2{right:-8%;top:13%;animation-delay:-1.5s}.hc3{left:-8%;top:41%;animation-delay:-3s}.hc4{right:-2%;top:46%;animation-delay:-4.5s}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:860px){.hero-chip{font-size:11px;padding:8px 12px}.hc1{left:0}.hc2{right:0}.hc3{left:0}.hc4{right:0}}
+@media(prefers-reduced-motion:reduce){.hero-chip{animation:none}}
