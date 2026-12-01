@@ -2000,3 +2000,39 @@ a:focus-visible, button:focus-visible {
   .tool-proof { position: static; }
   .tools-sec { padding-top: 80px; padding-bottom: 80px; }
 }
+
+/* ===== Credenciales y estado de proyectos ===== */
+.creds { padding-top: 0; padding-bottom: 72px; }
+.creds-head { display: grid; grid-template-columns: .34fr 1fr; gap: 40px; align-items: start; margin-bottom: 36px; }
+.creds-head .section-index { margin: 14px 0 0; }
+.creds-title { font-size: clamp(30px, 3.4vw, 50px); letter-spacing: -.045em; margin: 0; max-width: 18ch; line-height: 1.02; }
+.creds-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.creds-list li { padding: 24px 24px 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.creds-list li:last-child { border-right: 0; }
+.creds-list strong { font-size: 18px; letter-spacing: -.03em; margin-top: 10px; }
+.creds-list em { font-style: normal; color: var(--muted); font-size: 12px; }
+.creds-list a { margin-top: 10px; font-size: 11px; font-weight: 700; }
+.creds-state, .status { font: 500 10px/1 "DM Mono", monospace; letter-spacing: .1em; display: inline-flex; align-items: center; gap: 7px; }
+.creds-state::before, .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+.st-ok { color: #1f7a4d; } .st-ok::before { background: #1f7a4d; }
+.st-part, .st-wip { color: var(--purple); } .st-part::before, .st-wip::before { background: var(--purple); }
+.st-wait { color: var(--muted); } .st-wait::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.st-lab { color: var(--muted); }
+.project-stack { display: flex; flex-direction: column; gap: 8px; }
+.project-stack > span:not(.status) { color: var(--muted); }
+.project-soon { opacity: .78; }
+.project-soon:hover { padding-left: 0; padding-right: 0; background: transparent; }
+@media (max-width: 900px) {
+  .creds-head { grid-template-columns: 1fr; gap: 14px; }
+  .creds-list { grid-template-columns: repeat(2, 1fr); }
+  .creds-list li:nth-child(2) { border-right: 0; }
+  .creds-list li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 520px) {
+  .creds-list { grid-template-columns: 1fr; }
+  .creds-list li { border-right: 0; border-bottom: 1px solid var(--line); }
+  .creds-list li:last-child { border-bottom: 0; }
+}
+.creds-title { font-weight: 700; line-height: .95; }
+.creds-title span, .creds-title em { display: block; }
+.creds-title em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--purple); letter-spacing: -.03em; font-size: 1.12em; }
