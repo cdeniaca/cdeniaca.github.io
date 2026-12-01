@@ -322,3 +322,45 @@
     set(!card.classList.contains("is-flipped"));
   });
 })();
+
+/* Cronograma horizontal */
+(function () {
+  var tl = document.getElementById('timelineH'); if (!tl) return;
+  var items = Array.prototype.slice.call(tl.querySelectorAll('.timeline-item'));
+  var cnt = document.getElementById('tlCount'), bar = document.getElementById('tlBar');
+  var prev = document.getElementById('tlPrev'), next = document.getElementById('tlNext');
+  var cur = 0;
+  function step() { return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : tl.clientWidth; }
+  function paint(i) {
+    cur = Math.max(0, Math.min(items.length - 1, i));
+    items.forEach(function (it, k) { it.classList.toggle('is-active', k === cur); });
+    cnt.textContent = '0' + (cur + 1) + ' / 0' + items.length;
+    bar.style.width = ((cur + 1) / items.length * 100) + '%';
+    prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+  }
+  function go(i) { var k = Math.max(0, Math.min(items.length - 1, i)); tl.scrollTo({ left: items[k].offsetLeft - items[0].offsetLeft, behavior: 'smooth' }); paint(k); }
+  var t;
+  tl.addEventListener('scroll', function () {
+    clearTimeout(t);
+    paint(Math.round(tl.scrollLeft / step()));
+  }, { passive: true });
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  items.forEach(function (it, k) { it.addEventListener('click', function () { if (!moved && k !== cur) go(k); }); });
+  tl.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  var down = false, sx = 0, sl = 0, moved = false;
+  tl.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tl.scrollLeft; });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return; var dx = e.clientX - sx;
+    if (Math.abs(dx) > 5) { moved = true; tl.classList.add('is-drag'); }
+    if (moved) tl.scrollLeft = sl - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (!down) return; down = false;
+    if (moved) { tl.classList.remove('is-drag'); go(Math.round(tl.scrollLeft / step())); setTimeout(function () { moved = false; }, 0); }
+  });
+  paint(0);
+})();

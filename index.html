@@ -28,7 +28,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-700.woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css?v=20261129-1">
-  <link rel="stylesheet" href="/styles.css?v=20261129-2">
+  <link rel="stylesheet" href="/styles.css?v=20261201-3">
   <link rel="stylesheet" href="/hero-v3.css?v=20261201-1">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">
@@ -219,8 +219,10 @@
         </div>
       </div>
 
-      <div class="timeline">
-        <article class="timeline-item reveal">
+      <div class="tl-shell">
+        <div class="timeline timeline-h" id="timelineH" tabindex="0" role="region" aria-label="Recorrido profesional">
+          <article class="timeline-item reveal is-now" data-step="0">
+          <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-period" data-es="SEP 2026 — ACTUALIDAD" data-en="SEP 2026 — NOW">SEP 2026 — ACTUALIDAD</div>
           <div class="timeline-main">
             <p class="timeline-company">NTT DATA Europe & Latam</p>
@@ -229,7 +231,8 @@
           </div>
           <div class="timeline-tech">Power BI · Microsoft Fabric · Dataflow Gen2 · DAX · IA</div>
         </article>
-        <article class="timeline-item reveal">
+          <article class="timeline-item reveal" data-step="1">
+          <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-period">MAR 2024 — SEP 2026</div>
           <div class="timeline-main">
             <p class="timeline-company">NTT DATA Europe & Latam</p>
@@ -238,7 +241,8 @@
           </div>
           <div class="timeline-tech">Power BI · DAX · Power Query · SQL · SharePoint · DAX Studio</div>
         </article>
-        <article class="timeline-item reveal">
+          <article class="timeline-item reveal" data-step="2">
+          <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-period" data-es="MAY 2023 — FEB 2024" data-en="MAY 2023 — FEB 2024">MAY 2023 — FEB 2024</div>
           <div class="timeline-main">
             <p class="timeline-company">NTT DATA Europe & Latam</p>
@@ -247,6 +251,13 @@
           </div>
           <div class="timeline-tech">Power BI · Excel · Power Query</div>
         </article>
+        </div>
+        <div class="tl-controls">
+          <span class="tl-count" id="tlCount" aria-live="polite">01 / 03</span>
+          <div class="tl-bar" aria-hidden="true"><i id="tlBar"></i></div>
+          <button type="button" class="tl-btn" id="tlPrev" aria-label="Anterior">←</button>
+          <button type="button" class="tl-btn" id="tlNext" aria-label="Siguiente">→</button>
+        </div>
       </div>
     </section>
 
@@ -641,6 +652,6 @@
     <a href="#top"><span data-es="Volver arriba" data-en="Back to top">Volver arriba</span> ↑</a>
   </footer>
 
-  <script src="/app.js?v=20261129-2"></script>
+  <script src="/app.js?v=20261201-3"></script>
 </body>
 </html>
