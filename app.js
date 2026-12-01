@@ -364,3 +364,15 @@
   show(all[4].t, all[4].b);
   new MutationObserver(function () { if (current) show(current[0], current[1]); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* Cronograma: contador en móvil */
+(function () {
+  var tl = document.getElementById('timelineH'), c = document.getElementById('tlCount');
+  if (!tl || !c) return;
+  var items = tl.querySelectorAll('.timeline-item');
+  tl.addEventListener('scroll', function () {
+    var w = items[0].getBoundingClientRect().width + 14;
+    var i = Math.min(items.length - 1, Math.round(tl.scrollLeft / w));
+    c.textContent = '0' + (i + 1) + ' / 0' + items.length;
+  }, { passive: true });
+})();

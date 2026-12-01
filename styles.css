@@ -1990,3 +1990,23 @@ a:focus-visible, button:focus-visible {
   .creds-list li { border-right: 0; border-bottom: 1px solid var(--line); }
   .creds-list li:last-child { border-bottom: 0; }
 }
+
+/* ===== Recorrido: cronograma horizontal ===== */
+.timeline-h { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 0; position: relative; padding-top: 34px; }
+.timeline-h::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: var(--line); }
+.timeline-h .timeline-item { display: flex; flex-direction: column; gap: 14px; padding: 0 32px 0 0; border-bottom: 0; position: relative; }
+.timeline-h .timeline-dot { position: absolute; top: -34px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg, #f3efe9); box-shadow: inset 0 0 0 2px var(--muted); }
+.timeline-h .is-now .timeline-dot { background: var(--purple); box-shadow: 0 0 0 6px rgba(111, 66, 193, .18); }
+.timeline-h .timeline-period { color: var(--purple); }
+.timeline-h .timeline-main h3 { font-size: clamp(24px, 2.2vw, 32px); margin: 6px 0 12px; }
+.timeline-h .timeline-main p:last-child { font-size: 13.5px; }
+.timeline-h .timeline-tech { align-self: auto; margin-top: auto; padding-top: 6px; }
+.timeline-nav { display: none; justify-content: space-between; margin-top: 18px; font: 500 11px/1 "DM Mono", monospace; color: var(--muted); }
+@media (max-width: 900px) {
+  .timeline-h { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-top: 34px; scrollbar-width: none; }
+  .timeline-h::-webkit-scrollbar { display: none; }
+  .timeline-h::before { right: 0; }
+  .timeline-h .timeline-item { flex: 0 0 84%; scroll-snap-align: start; padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; grid-template-columns: none; }
+  .timeline-h .timeline-dot { top: -30px; left: 8px; }
+  .timeline-nav { display: flex; }
+}
